@@ -37,10 +37,9 @@ describe("root", () => {
   it("lists every project with the paths of its resources", async () => {
     const response = await send("GET", "/");
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({
+    expect(await response.json()).toEqual({
       projects: {
         demo: ["/demo/items"],
-        "cloudpix-platform": ["/cloudpix-platform/data"],
       },
     });
   });
@@ -92,17 +91,17 @@ describe("generic routes", () => {
   });
 });
 
-describe("static files and custom routes", () => {
+describe("static files and unknown projects", () => {
   it("serves files from public/", async () => {
     const response = await send("GET", "/public/demo/hello.txt");
     expect(await response.text()).toBe("hello");
   });
 
-  it("lets a custom route reject a bad request before the generic routes", async () => {
-    const response = await fetch(`${base}/cloudpix-platform/upload`, {
-      method: "POST",
-      body: new FormData(),
+  it("rejects writes to an unknown project", async () => {
+    const response = await send("POST", "/unknown/items", { title: "Unused" });
+    expect(response.status).toBe(404);
+    expect(await (await send("GET", "/")).json()).toEqual({
+      projects: { demo: ["/demo/items"] },
     });
-    expect(response.status).toBe(400);
   });
 });

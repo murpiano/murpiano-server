@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from "fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import path from "path";
 
@@ -23,13 +23,6 @@ export const useFixture = () => {
   );
   mkdirSync(path.join(publicDir, "demo"), { recursive: true });
   writeFileSync(path.join(publicDir, "demo", "hello.txt"), "hello");
-  cpSync(
-    path.resolve("data", "cloudpix-platform"),
-    path.join(dataDir, "cloudpix-platform"),
-    {
-      recursive: true,
-    },
-  );
 
   process.env.DATA_DIR = dataDir;
   process.env.PUBLIC_DIR = publicDir;
