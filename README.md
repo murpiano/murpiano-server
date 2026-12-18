@@ -1,9 +1,10 @@
 # murpiano-server
 
+![Server racks](public/img/app-screenshot.jpg)
+
 A small server originally used to provide data for my browser-based learning projects. It is kept as an example of my early backend work; the HTML Academy demos now run independently for more reliable demonstrations.
 
 [![CI](https://github.com/murpiano/murpiano-server/actions/workflows/ci.yml/badge.svg)](https://github.com/murpiano/murpiano-server/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/murpiano/murpiano-server?color=informational)](https://github.com/murpiano/murpiano-server/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 
 [Demo](https://murpiano-server.onrender.com)
