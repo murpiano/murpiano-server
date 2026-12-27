@@ -1,52 +1,54 @@
 # murpiano-server
 
-![Server racks](public/img/app-screenshot.jpg)
+Русский&emsp;[English](README.en.md)
 
-A small server originally used to provide data for my browser-based learning projects. It is kept as an example of my early backend work; the HTML Academy demos now run independently for more reliable demonstrations.
+![Серверные стойки](public/img/app-screenshot.jpg)
+
+Небольшой сервер, который выдавал данные моим учебным браузерным приложениям. Сохранён как пример первых работ с бэкендом; текущие демонстрации HTML Academy работают независимо от него.
 
 [![CI](https://github.com/murpiano/murpiano-server/actions/workflows/ci.yml/badge.svg)](https://github.com/murpiano/murpiano-server/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 
-[Demo](https://murpiano-server.onrender.com)
+[Демонстрация](https://murpiano-server.onrender.com)
 
-[What you can do](#what-you-can-do)&emsp;[How it works](#how-it-works)&emsp;[Install](#install)&emsp;[API](#api)&emsp;[Testing](#testing)&emsp;[Rough edges](#rough-edges)
+[Возможности](#возможности)&emsp;[Как это работает](#как-это-работает)&emsp;[Установка](#установка)&emsp;[API](#api)&emsp;[Проверка](#проверка)&emsp;[Ограничения](#ограничения)
 
-## What you can do
+## Возможности
 
-- Serve sample data for several frontend projects from one API.
-- Create, read, update, and delete records stored in JSON files.
-- Add a local JSON resource without writing a project-specific route.
-- Run the server locally to study or extend the request handling.
+- Выдача примерных данных для нескольких фронтенд-проектов через один API.
+- Создание, чтение, изменение и удаление записей в JSON-файлах.
+- Добавление локального JSON-ресурса без отдельного маршрута для проекта.
+- Локальный запуск для изучения и доработки обработки запросов.
 
-## How it works
+## Как это работает
 
-### Learning background
+### Учебный контекст
 
-This server was used for [Big Trip](https://github.com/murpiano/_big-trip), [Kekstagram](https://github.com/murpiano/_kekstagram), [Six Cities](https://github.com/murpiano/_six-cities), [Escape Room](https://github.com/murpiano/_escape-room), and [Camera](https://github.com/murpiano/_camera).
+Сервер использовался для [Big Trip](https://github.com/murpiano/_big-trip), [Kekstagram](https://github.com/murpiano/_kekstagram), [Six Cities](https://github.com/murpiano/_six-cities), [Escape Room](https://github.com/murpiano/_escape-room) и [Camera](https://github.com/murpiano/_camera).
 
-Their current demonstrations use bundled sample data and browser storage. They no longer need this server or the academy APIs for their default demo flows, avoiding server wake-up delays and outages. The repository is retained as a learning example; project-specific implementations and datasets have been removed.
+Текущие демонстрации используют встроенные примерные данные и хранилище браузера. Их основные сценарии больше не зависят от этого сервера и API академии, поэтому доступны без ожидания запуска сервера и его простоев. Репозиторий сохранён как учебный пример; реализации и наборы данных отдельных проектов удалены.
 
-### JSON resources
+### Ресурсы JSON
 
-The server uses TypeScript, Express, and json-server. At startup, `src/core/store.ts` reads `data/<project>/<resource>.json`. Generic routes expose each resource, and writes update its JSON file. Files placed in `public/` are available under `/public/`.
+Сервер использует TypeScript, Express и json-server. При запуске `src/core/store.ts` читает `data/<project>/<resource>.json`. Общие маршруты открывают доступ к ресурсам, а операции записи обновляют JSON-файлы. Файлы из `public/` доступны по `/public/`.
 
-The repository starts with no project datasets, so its root responds with `{"projects":{}}`. Add a JSON resource locally and restart the server to expose it.
+Изначально наборов данных нет, поэтому корневой адрес возвращает `{"projects":{}}`. Добавьте JSON-ресурс локально и перезапустите сервер, чтобы он стал доступен.
 
-The live instance runs on Render. Its local files are temporary: restarts, redeploys, and idle shutdowns discard API changes. Data available on startup comes from the deployed files.
+Публичный экземпляр работает на Render. Локальные файлы временные: перезапуск, повторная публикация и остановка при бездействии удаляют изменения API. Начальные данные берутся из опубликованных файлов.
 
-## Install
+## Установка
 
-### For users
+### Для пользователей
 
-[Demo](https://murpiano-server.onrender.com)
+[Демонстрация](https://murpiano-server.onrender.com)
 
-Open the endpoint to inspect the project index. The index is empty until datasets are added. This is an API returning JSON, not a graphical application. The first request after inactivity may take about a minute.
+Откройте адрес API для просмотра списка проектов. Пока наборы данных не добавлены, список пуст. Это API с ответами JSON, а не графическое приложение. Первый запрос после простоя может занять около минуты.
 
-Use a local instance for experiments that change data. Do not send personal information to the public demo.
+Для экспериментов с изменением данных запускайте сервер локально. Не отправляйте персональные данные в публичную демонстрацию.
 
-### For developers
+### Для разработчиков
 
-Use Node.js 22.12 or newer and npm. CI uses Node.js 22.
+Используйте Node.js 22.12 или новее и npm. CI использует Node.js 22.
 
 ```bash
 git clone https://github.com/murpiano/murpiano-server.git
@@ -55,41 +57,41 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3001/`. To try a resource, stop the server, create `data/demo/items.json` with the following content, then start it again:
+Откройте `http://localhost:3001/`. Чтобы попробовать ресурс, остановите сервер, создайте `data/demo/items.json` со следующим содержимым и запустите сервер снова:
 
 ```json
 [{ "id": "first", "title": "Example" }]
 ```
 
-Open `http://localhost:3001/demo/items` or `http://localhost:3001/demo/items/first`.
+Откройте `http://localhost:3001/demo/items` или `http://localhost:3001/demo/items/first`.
 
-To compile and run the build:
+Сборка и запуск:
 
 ```bash
 npm run build
 npm start
 ```
 
-Compiled files are written to `dist/`. Keep `data/` and `public/` alongside the application; they are used at runtime.
+Скомпилированные файлы находятся в `dist/`. Оставьте `data/` и `public/` рядом с приложением: они нужны во время работы.
 
 ## API
 
-| Method | Path | Purpose |
+| Метод | Путь | Назначение |
 |---|---|---|
-| GET | `/` | List projects and resource paths |
-| GET, POST | `/<project>/<resource>` | Read a collection or add a record |
-| GET, PUT, PATCH, DELETE | `/<project>/<resource>/<id>` | Read, update, or delete a record |
-| GET | `/public/<path>` | Read static files |
+| GET | `/` | Список проектов и адресов ресурсов |
+| GET, POST | `/<project>/<resource>` | Чтение коллекции или добавление записи |
+| GET, PUT, PATCH, DELETE | `/<project>/<resource>/<id>` | Чтение, изменение или удаление записи |
+| GET | `/public/<path>` | Статические файлы |
 
-## Configuration
+## Настройка
 
-| Variable | Default | Purpose |
+| Переменная | По умолчанию | Назначение |
 |---|---|---|
-| `PORT` | `3001` | Listening port; Render supplies it |
-| `DATA_DIR` | `data` | Directory containing project JSON resources |
-| `PUBLIC_DIR` | `public` | Directory served under `/public/` |
+| `PORT` | `3001` | Порт сервера; на Render задаётся платформой |
+| `DATA_DIR` | `data` | Каталог JSON-ресурсов проектов |
+| `PUBLIC_DIR` | `public` | Каталог, доступный по `/public/` |
 
-## Testing
+## Проверка
 
 ```bash
 npm test
@@ -97,14 +99,14 @@ npm run check
 npm run build
 ```
 
-The 13 tests cover JSON storage, resource discovery, basic CRUD, static files, and rejection of writes to unknown projects. They use temporary data directories and a local server. `npm run check` runs TypeScript checks and tests; GitHub Actions also builds the server on pull requests and pushes to `main`.
+13 тестов проверяют JSON-хранилище, обнаружение ресурсов, основные операции CRUD, статические файлы и отклонение записи в неизвестные проекты. Тесты используют временные каталоги и локальный сервер. `npm run check` выполняет проверку TypeScript и тесты; GitHub Actions также собирает сервер для pull request и изменений `main`.
 
-## Rough edges
+## Ограничения
 
-- The public instance sleeps when idle and does not preserve changed data across restarts.
-- Generic write routes have no authentication. Visitors share mutable demo data.
-- Generic CRUD assumes array resources with string IDs. Numeric IDs are not matched by the item routes.
-- Persistence errors are logged, but a write response does not guarantee that the file was saved.
+- Публичный экземпляр засыпает при бездействии и теряет изменённые данные при перезапуске.
+- Общие маршруты записи не требуют авторизации. Посетители изменяют одни и те же демонстрационные данные.
+- CRUD рассчитан на массивы с идентификаторами-строками. Числовые ID не сопоставляются в маршрутах отдельных записей.
+- Ошибки сохранения записываются в журнал, но ответ на запрос записи не гарантирует сохранение файла.
 
 ---
 
